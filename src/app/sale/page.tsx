@@ -1,0 +1,30 @@
+import { ArticleGrid } from "@/components/blog/article-grid";
+import { FilterToolbar } from "@/components/commerce/filter-toolbar";
+import { ProductGrid } from "@/components/commerce/product-grid";
+import { Container } from "@/components/layout/container";
+import { PromoBanner } from "@/components/marketing/promo-banner";
+import { RichTextBlurb } from "@/components/marketing/rich-text-blurb";
+import { SectionHeading } from "@/components/marketing/section-heading";
+import { blogPosts } from "@/data/blog";
+import { saleProducts } from "@/data/products";
+
+export default function SalePage() {
+  return (
+    <Container className="pt-12 md:pt-16">
+      <SectionHeading
+        copy="Experience the luxury of cotton that moves with you, designed for those who crave comfort without compromising on style. Your new favorite outfit awaits."
+        title="Shop for Comfort"
+      />
+      <section className="mt-16">
+        <FilterToolbar count={saleProducts.length} />
+        <ProductGrid className="mt-14" products={saleProducts} />
+      </section>
+      <RichTextBlurb className="py-16" />
+      <PromoBanner />
+      <RichTextBlurb className="py-16" />
+      <section className="mx-auto max-w-[760px]">
+        <ArticleGrid posts={blogPosts.slice(1, 3)} />
+      </section>
+    </Container>
+  );
+}

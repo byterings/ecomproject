@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 9% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 9% 14%;
+    --primary: 222 9% 14%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 222 9% 14%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 222 9% 14%;
+    --border: 0 0% 82%;
+    --input: 0 0% 82%;
+    --ring: 222 9% 14%;
+    --radius: 0.25rem;
+  }
+
+  .dark {
+    --background: 222 9% 10%;
+    --foreground: 0 0% 92%;
+    --card: 222 9% 12%;
+    --card-foreground: 0 0% 92%;
+    --primary: 0 0% 92%;
+    --primary-foreground: 222 9% 10%;
+    --secondary: 222 8% 18%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 222 8% 18%;
+    --muted-foreground: 0 0% 68%;
+    --accent: 222 8% 18%;
+    --accent-foreground: 0 0% 92%;
+    --border: 222 8% 26%;
+    --input: 222 8% 26%;
+    --ring: 0 0% 78%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern";
+  }
+
+  a,
+  button {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
