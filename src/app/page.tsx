@@ -9,6 +9,8 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 import { blogPosts } from "@/data/blog";
 import { getHomeComfortProducts, getHomePartyProducts } from "@/lib/storefront";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const [comfortProducts, partyProducts] = await Promise.all([getHomeComfortProducts(), getHomePartyProducts()]);
 

@@ -8,6 +8,7 @@ export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
   const q = searchParams.get("q") ?? undefined;
   const category = searchParams.get("category");
+  const brand = searchParams.get("brand");
   const minPrice = searchParams.get("minPrice");
   const maxPrice = searchParams.get("maxPrice");
   const sort = searchParams.get("sort");
@@ -17,6 +18,7 @@ export async function GET(request: NextRequest) {
   const products = await listProducts({
     q,
     category,
+    brand,
     minPrice: minPrice ? Number(minPrice) : undefined,
     maxPrice: maxPrice ? Number(maxPrice) : undefined,
     size: parseStringArray(searchParams.get("size")),

@@ -97,21 +97,44 @@ model Category {
   @@index([parentId])
 }
 
+model Brand {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?   @db.Text
+  logoUrl     String?
+  isActive    Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([name])
+}
+
 model Product {
   id               String            @id @default(cuid())
   name             String
   slug             String            @unique
   shortDescription String?           @db.VarChar(500)
   description      String?           @db.Text
-  brand            String?
+  brandId          String?
   status           ProductStatus     @default(DRAFT)
   basePrice        Decimal           @db.Decimal(10, 2)
   compareAtPrice   Decimal?          @db.Decimal(10, 2)
   currency         String            @default("INR")
   sku              String?           @unique
+  stockQuantity    Int               @default(0)
+  trackInventory   Boolean           @default(true)
+  allowBackorder   Boolean           @default(false)
   featuredImage    String?
   isFeatured       Boolean           @default(false)
   isActive         Boolean           @default(true)
+  publishedAt      DateTime?
+  metaTitle        String?           @db.VarChar(255)
+  metaDescription  String?           @db.VarChar(500)
+  metaKeywords     String?           @db.VarChar(255)
+  canonicalUrl     String?           @db.VarChar(500)
+  brand            Brand?            @relation(fields: [brandId], references: [id], onDelete: SetNull)
   categories       ProductCategory[]
   images           ProductImage[]
   variants         ProductVariant[]
@@ -123,7 +146,10 @@ model Product {
   updatedAt        DateTime          @updatedAt
 
   @@index([status, isActive])
+  @@index([isFeatured, status, isActive])
   @@index([name])
+  @@index([brandId])
+  @@index([basePrice])
 }
 
 model ProductCategory {

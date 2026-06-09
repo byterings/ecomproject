@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 type ProductQuery = {
   q?: string;
   category?: string | null;
+  brand?: string | null;
   minPrice?: number;
   maxPrice?: number;
   size?: string[];
@@ -36,6 +37,13 @@ export async function listProducts(query: ProductQuery) {
                 slug: query.category,
               },
             },
+          },
+        }
+      : {}),
+    ...(query.brand
+      ? {
+          brand: {
+            slug: query.brand,
           },
         }
       : {}),
@@ -107,16 +115,81 @@ export async function listProducts(query: ProductQuery) {
           ? { createdAt: "desc" as const }
           : { updatedAt: "desc" as const };
 
-  const [items, total] = await Promise.all([
-    prisma.product.findMany({
-      where,
-      orderBy,
-      skip: (page - 1) * limit,
-      take: limit,
+  try {
+    const [items, total] = await Promise.all([
+      prisma.product.findMany({
+        where,
+        orderBy,
+        skip: (page - 1) * limit,
+        take: limit,
+        include: {
+          brand: true,
+          categories: {
+            include: {
+              category: true,
+            },
+          },
+          variants: {
+            where: { isActive: true },
+            include: {
+              optionValues: {
+                include: {
+                  option: true,
+                },
+              },
+            },
+          },
+          images: {
+            orderBy: {
+              position: "asc",
+            },
+          },
+          reviews: {
+            where: {
+              status: "APPROVED",
+            },
+          },
+        },
+      }),
+      prisma.product.count({ where }),
+    ]);
+
+    return {
+      items,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  } catch {
+    return {
+      items: [],
+      pagination: {
+        page,
+        limit,
+        total: 0,
+        totalPages: 1,
+      },
+    };
+  }
+}
+
+export async function getProductBySlug(slug: string) {
+  try {
+    return await prisma.product.findUnique({
+      where: { slug },
       include: {
+        brand: true,
         categories: {
           include: {
             category: true,
+          },
+        },
+        images: {
+          orderBy: {
+            position: "asc",
           },
         },
         variants: {
@@ -129,73 +202,62 @@ export async function listProducts(query: ProductQuery) {
             },
           },
         },
+        reviews: {
+          where: {
+            status: "APPROVED",
+          },
+          include: {
+            user: {
+              select: {
+                id: true,
+                name: true,
+                image: true,
+              },
+            },
+          },
+          orderBy: {
+            createdAt: "desc",
+          },
+        },
+      },
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function getRelatedProducts(productId: string, categoryIds: string[], take = 4) {
+  try {
+    return await prisma.product.findMany({
+      where: {
+        id: { not: productId },
+        isActive: true,
+        status: "PUBLISHED",
+        categories: {
+          some: {
+            categoryId: {
+              in: categoryIds,
+            },
+          },
+        },
+      },
+      take,
+      orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }, { updatedAt: "desc" }],
+      include: {
+        brand: true,
+        categories: {
+          include: {
+            category: true,
+          },
+        },
         images: {
           orderBy: {
             position: "asc",
           },
         },
-        reviews: {
-          where: {
-            status: "APPROVED",
-          },
-        },
       },
-    }),
-    prisma.product.count({ where }),
-  ]);
-
-  return {
-    items,
-    pagination: {
-      page,
-      limit,
-      total,
-      totalPages: Math.ceil(total / limit),
-    },
-  };
-}
-
-export async function getProductBySlug(slug: string) {
-  return prisma.product.findUnique({
-    where: { slug },
-    include: {
-      categories: {
-        include: {
-          category: true,
-        },
-      },
-      images: {
-        orderBy: {
-          position: "asc",
-        },
-      },
-      variants: {
-        where: { isActive: true },
-        include: {
-          optionValues: {
-            include: {
-              option: true,
-            },
-          },
-        },
-      },
-      reviews: {
-        where: {
-          status: "APPROVED",
-        },
-        include: {
-          user: {
-            select: {
-              id: true,
-              name: true,
-              image: true,
-            },
-          },
-        },
-        orderBy: {
-          createdAt: "desc",
-        },
-      },
-    },
-  });
+    });
+  } catch {
+    return [];
+  }
 }

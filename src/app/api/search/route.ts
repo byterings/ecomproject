@@ -28,6 +28,11 @@ export async function GET(request: NextRequest) {
         slug: true,
         featuredImage: true,
         basePrice: true,
+        brand: {
+          select: {
+            name: true,
+          },
+        },
       },
     }),
     prisma.category.findMany({

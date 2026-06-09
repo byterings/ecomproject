@@ -20,8 +20,13 @@ export async function GET(request: NextRequest) {
       : {}),
   };
 
-  const [categories, options, priceBounds] = await Promise.all([
+  const [categories, brands, options, priceBounds] = await Promise.all([
     prisma.category.findMany({
+      where: { isActive: true },
+      orderBy: { name: "asc" },
+      select: { id: true, name: true, slug: true },
+    }),
+    prisma.brand.findMany({
       where: { isActive: true },
       orderBy: { name: "asc" },
       select: { id: true, name: true, slug: true },
@@ -48,6 +53,7 @@ export async function GET(request: NextRequest) {
 
   return jsonOk({
     categories,
+    brands,
     price: {
       min: priceBounds._min.basePrice,
       max: priceBounds._max.basePrice,
