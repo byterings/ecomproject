@@ -6,9 +6,11 @@ import { PromoBanner } from "@/components/marketing/promo-banner";
 import { RichTextBlurb } from "@/components/marketing/rich-text-blurb";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { blogPosts } from "@/data/blog";
-import { saleProducts } from "@/data/products";
+import { getSalePageProducts } from "@/lib/storefront";
 
-export default function SalePage() {
+export default async function SalePage() {
+  const saleProducts = await getSalePageProducts();
+
   return (
     <Container className="pt-12 md:pt-16">
       <SectionHeading
@@ -22,7 +24,7 @@ export default function SalePage() {
       <RichTextBlurb className="py-16" />
       <PromoBanner />
       <RichTextBlurb className="py-16" />
-      <section className="mx-auto max-w-[760px]">
+      <section className="mx-auto max-w-[744px]">
         <ArticleGrid posts={blogPosts.slice(1, 3)} />
       </section>
     </Container>

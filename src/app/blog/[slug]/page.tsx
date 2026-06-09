@@ -24,13 +24,13 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   return (
     <Container className="pt-12 md:pt-16">
       <article>
-        <h1 className="mx-auto max-w-5xl text-center text-4xl font-medium leading-tight text-foreground/75 md:text-5xl md:leading-tight">
+        <h1 className="mx-auto max-w-5xl text-center text-3xl font-normal leading-tight text-foreground/75 md:text-[42px] md:leading-tight">
           {detailPost.title}
         </h1>
         <div className="relative mt-16 aspect-[3.6/1] min-h-[230px] overflow-hidden bg-muted">
-          <Image alt={detailPost.alt} className="object-cover" fill priority sizes="(min-width: 1180px) 1180px, 100vw" src={detailPost.image} />
+          <Image alt={detailPost.alt} className="object-cover" fill priority sizes="(min-width: 1200px) 1200px, 100vw" src={detailPost.image} />
         </div>
-        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,760px)_300px]">
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,716px)_300px]">
           <div>
             <ArticleMeta post={detailPost} />
             <div className="mt-10">

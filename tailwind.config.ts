@@ -58,7 +58,9 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       maxWidth: {
-        page: "1180px",
+        page: "1200px",
+        grid: "1040px",
+        blogGrid: "960px",
         narrow: "760px",
         article: "920px",
       },

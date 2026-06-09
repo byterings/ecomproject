@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="mt-16 grid gap-10 text-center sm:grid-cols-3">
           {footerColumns.map((column) => (
             <div key={column.title}>
-              <h2 className="text-sm font-bold">{column.title}</h2>
+              <h2 className="text-sm font-semibold">{column.title}</h2>
               <ul className="mt-5 grid gap-2 text-sm text-foreground/75">
                 {column.links.map((link) => (
                   <li key={link}>

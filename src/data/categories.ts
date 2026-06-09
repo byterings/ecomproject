@@ -11,12 +11,12 @@ export const categoryTiles = [
   },
   {
     title: "Trouser & Skirts",
-    image: "/images/e51b033cb8b5ee5d49f0371d78777d1cdb7d1110.jpg",
+    image: "/images/9d8a421fbfaa0e45a85f1281e76525510b4b345b.jpg",
     alt: "White top and blue trousers",
   },
   {
     title: "Knitwear",
-    image: "/images/e8b9022bd29c991ff2cedafee53772f654258d14.jpg",
+    image: "/images/6333ad6af68350a299097dc1113d6e4fd45a981d.jpg",
     alt: "Neutral knitwear texture",
   },
 ];

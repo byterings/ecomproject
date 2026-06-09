@@ -5,9 +5,9 @@ import type { BlogPost } from "@/types/blog";
 export function TableOfContents({ post }: { post: BlogPost }) {
   return (
     <aside className="lg:sticky lg:top-28 lg:self-start">
-      <h2 className="text-xl font-bold uppercase">Table of Contents</h2>
+      <h2 className="text-lg font-bold uppercase">Table of Contents</h2>
       <div className="mt-5 border-t border-border pt-7">
-        <nav aria-label="Article table of contents" className="grid gap-4 text-base">
+        <nav aria-label="Article table of contents" className="grid gap-4 text-sm">
           {post.sections.map((section) => (
             <a className="text-foreground/75 transition hover:text-foreground" href={`#${section.id}`} key={section.id}>
               {section.title}

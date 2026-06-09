@@ -12,12 +12,12 @@ export function ArticleCard({ post }: { post: BlogPost }) {
             alt={post.alt}
             className="object-cover transition duration-500 group-hover:scale-105"
             fill
-            sizes="(min-width: 768px) 390px, 100vw"
+            sizes="(min-width: 1024px) 260px, (min-width: 768px) 50vw, 100vw"
             src={post.image}
           />
         </div>
-        <h2 className="mt-4 text-base leading-tight">{post.title}</h2>
-        <p className="mt-1 text-sm font-bold">Read More</p>
+        <h2 className="mt-3 text-sm leading-tight">{post.title}</h2>
+        <p className="mt-0.5 text-sm font-bold">Read More</p>
       </Link>
     </article>
   );

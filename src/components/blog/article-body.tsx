@@ -3,8 +3,8 @@ import type { BlogPost } from "@/types/blog";
 
 export function ArticleBody({ post }: { post: BlogPost }) {
   return (
-    <div className="text-lg leading-8 text-foreground/80">
-      <p className="text-2xl font-medium leading-9 text-foreground">
+    <div className="text-base leading-7 text-foreground/80">
+      <p className="text-xl font-medium leading-8 text-foreground">
         Experience the luxury of cotton that moves with you, designed for those who crave comfort without compromising on style. Your new
         favorite outfit awaits.
       </p>
@@ -14,7 +14,7 @@ export function ArticleBody({ post }: { post: BlogPost }) {
       </p>
       {post.sections.map((section, index) => (
         <section className="mt-10 scroll-mt-28" id={section.id} key={section.id}>
-          <h2 className="text-2xl font-bold text-foreground">{section.title}</h2>
+          <h2 className="text-xl font-bold text-foreground">{section.title}</h2>
           {section.body.map((paragraph) => (
             <p className="mt-6" key={paragraph}>
               {paragraph}

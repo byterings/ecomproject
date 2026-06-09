@@ -4,9 +4,9 @@ const filters = ["Category", "Colour", "Size", "Materials"];
 
 export function FilterToolbar({ count }: { count: number }) {
   return (
-    <div className="border-y border-border py-4 text-sm">
+    <div className="mx-auto max-w-grid border-y border-border py-3 text-xs">
       <div className="grid gap-4 md:grid-cols-[1fr_auto_1fr] md:items-center">
-        <p className="font-medium">{count} Products</p>
+        <p className="font-normal">{count} Products</p>
         <div className="flex flex-wrap justify-center gap-x-12 gap-y-3 text-foreground/75">
           {filters.map((filter) => (
             <button className="inline-flex items-center gap-1 transition hover:text-foreground" key={filter}>

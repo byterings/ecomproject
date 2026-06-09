@@ -7,16 +7,19 @@ import { PromoBanner } from "@/components/marketing/promo-banner";
 import { RichTextBlurb } from "@/components/marketing/rich-text-blurb";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { blogPosts } from "@/data/blog";
-import { comfortProducts, partyProducts } from "@/data/products";
+import { getHomeComfortProducts, getHomePartyProducts } from "@/lib/storefront";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [comfortProducts, partyProducts] = await Promise.all([getHomeComfortProducts(), getHomePartyProducts()]);
+
   return (
     <div className="pt-2">
       <Container>
         <HeroBanner
           alt="Model in embroidered white cotton top against blue mountain backdrop"
           eyebrow="Winter Sale"
-          image="/images/de8c61e8d3e0d704736bf3931368a6283f815437.jpg"
+          image="/images/cd281513526e0acd158c43cef4c80fa1d16ba0ec.jpg"
+          imageClassName="object-center"
           priority
           title="Shop 40% off"
         />
@@ -31,6 +34,7 @@ export default function HomePage() {
           className="min-h-[300px]"
           eyebrow="Winter Sale"
           image="/images/de8c61e8d3e0d704736bf3931368a6283f815437.jpg"
+          imageClassName="object-center"
           title="Shop 40% off"
         />
 
@@ -47,7 +51,7 @@ export default function HomePage() {
 
         <RichTextBlurb className="py-14 md:py-20" />
 
-        <section className="mx-auto max-w-[760px]">
+        <section className="mx-auto max-w-[744px]">
           <ArticleGrid posts={blogPosts.slice(1, 3)} />
         </section>
       </Container>

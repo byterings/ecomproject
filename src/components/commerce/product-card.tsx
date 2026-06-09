@@ -10,7 +10,7 @@ export function ProductCard({ product, showCart = false }: { product: Product; s
           alt={product.alt}
           className="object-cover transition duration-500 group-hover:scale-105"
           fill
-          sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw"
+          sizes="(min-width: 1024px) 190px, (min-width: 640px) 33vw, 50vw"
           src={product.image}
         />
         {product.badge ? (
@@ -22,8 +22,8 @@ export function ProductCard({ product, showCart = false }: { product: Product; s
           </button>
         ) : null}
       </div>
-      <h2 className="mt-3 text-sm font-bold">{product.name}</h2>
-      <p className="mt-0.5 text-xs text-foreground/75">{product.price}</p>
+      <h2 className="mt-3 text-[13px] font-medium leading-tight">{product.name}</h2>
+      <p className="mt-0.5 text-[11px] text-foreground/75">{product.price}</p>
     </article>
   );
 }

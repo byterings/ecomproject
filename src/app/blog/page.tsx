@@ -10,7 +10,7 @@ export default function BlogPage() {
         copy="Experience the luxury of cotton that moves with you, designed for those who crave comfort without compromising on style. Your new favorite outfit awaits."
         title="Shop for Comfort"
       />
-      <section className="mx-auto mt-24 max-w-[940px]">
+      <section className="mx-auto mt-24 max-w-blogGrid">
         <ArticleGrid posts={blogCards} />
       </section>
     </Container>

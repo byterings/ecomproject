@@ -12,7 +12,7 @@ export function ArticleMeta({ post }: { post: BlogPost }) {
       {items.map(([label, value]) => (
         <div key={label}>
           <dt className="text-muted-foreground">{label}</dt>
-          <dd className="mt-1 font-bold">{value}</dd>
+          <dd className="mt-1 font-semibold">{value}</dd>
         </div>
       ))}
     </dl>

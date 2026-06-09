@@ -5,7 +5,7 @@ const copy =
 
 export function RichTextBlurb({ quote = false, className }: { quote?: boolean; className?: string }) {
   return (
-    <p className={cn("mx-auto max-w-3xl text-center text-base leading-7 text-foreground/75", className)}>
+    <p className={cn("mx-auto max-w-[625px] text-center text-sm leading-6 text-foreground/75", className)}>
       {quote ? "\" " : null}
       {copy}
       {quote ? " \"" : null}

@@ -2,11 +2,11 @@ import Image from "next/image";
 
 const images = [
   {
-    src: "/images/29a88ce6942412ece3682547a135b27910631cce.jpg",
-    alt: "White top with black trousers",
+    src: "/images/856bcdf5419cf5bed3ebb6b738b5139d54c8aa19.jpg",
+    alt: "Black vest and trousers",
   },
   {
-    src: "/images/9ae02725f6a32505e931157641e0aad29e276c8c.jpg",
+    src: "/images/29a88ce6942412ece3682547a135b27910631cce.jpg",
     alt: "White vest with wide black trousers",
   },
   {
