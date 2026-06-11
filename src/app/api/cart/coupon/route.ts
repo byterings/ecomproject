@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { computeCartTotals, findActiveCart, getCartContext } from "@/lib/cart";
+import { computeCartTotals, computeCouponDiscount, findActiveCart, getCartContext } from "@/lib/cart";
 import { prisma } from "@/lib/prisma";
 import { jsonError, jsonOk } from "@/lib/response";
 
@@ -58,7 +58,17 @@ export async function POST(request: Request) {
     },
   });
 
-  return jsonOk({ cart: updatedCart, totals: computeCartTotals(updatedCart), coupon });
+  const nextTotals = computeCartTotals(updatedCart);
+
+  return jsonOk({
+    cart: updatedCart,
+    totals: {
+      ...nextTotals,
+      discount: computeCouponDiscount(nextTotals.subtotal, coupon),
+      total: nextTotals.subtotal - computeCouponDiscount(nextTotals.subtotal, coupon),
+    },
+    coupon,
+  });
 }
 
 export async function DELETE() {
@@ -81,5 +91,15 @@ export async function DELETE() {
     },
   });
 
-  return jsonOk({ cart: updatedCart, totals: computeCartTotals(updatedCart) });
+  const totals = computeCartTotals(updatedCart);
+
+  return jsonOk({
+    cart: updatedCart,
+    totals: {
+      ...totals,
+      discount: 0,
+      total: totals.subtotal,
+    },
+    coupon: null,
+  });
 }

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { auth } from "@/auth";
-import { computeCartTotals, getCartContext, getOrCreateCart } from "@/lib/cart";
+import { computeCartTotals, computeCouponDiscount, getCartContext, getOrCreateCart } from "@/lib/cart";
 import { prisma } from "@/lib/prisma";
 import { jsonError, jsonOk } from "@/lib/response";
 
@@ -35,6 +35,10 @@ export async function POST(request: Request) {
     return jsonError("Variant not found.", 404);
   }
 
+  if (!body.variantId && product.trackInventory && !product.allowBackorder && product.stockQuantity < body.quantity) {
+    return jsonError("Insufficient stock for the requested product.", 409);
+  }
+
   if (variant?.trackInventory && !variant.allowBackorder && variant.stockQuantity < body.quantity) {
     return jsonError("Insufficient stock for the requested variant.", 409);
   }
@@ -50,6 +54,16 @@ export async function POST(request: Request) {
   });
 
   if (existingItem) {
+    const nextQuantity = existingItem.quantity + body.quantity;
+
+    if (!body.variantId && product.trackInventory && !product.allowBackorder && product.stockQuantity < nextQuantity) {
+      return jsonError("Insufficient stock for the requested product.", 409);
+    }
+
+    if (variant?.trackInventory && !variant.allowBackorder && variant.stockQuantity < nextQuantity) {
+      return jsonError("Insufficient stock for the requested variant.", 409);
+    }
+
     await prisma.cartItem.update({
       where: { id: existingItem.id },
       data: {
@@ -75,13 +89,39 @@ export async function POST(request: Request) {
       items: {
         include: {
           product: true,
-          variant: true,
+          variant: {
+            include: {
+              optionValues: {
+                include: {
+                  option: true,
+                },
+              },
+            },
+          },
         },
       },
     },
   });
 
-  const response = jsonOk({ cart: updatedCart, totals: computeCartTotals(updatedCart) }, { status: 201 });
+  const coupon = updatedCart.couponCode
+    ? await prisma.coupon.findUnique({
+        where: { code: updatedCart.couponCode },
+      })
+    : null;
+  const totals = computeCartTotals(updatedCart);
+  const discount = computeCouponDiscount(totals.subtotal, coupon);
+  const response = jsonOk(
+    {
+      cart: updatedCart,
+      totals: {
+        ...totals,
+        discount,
+        total: totals.subtotal - discount,
+      },
+      coupon,
+    },
+    { status: 201 },
+  );
 
   if (createdGuestToken) {
     response.cookies.set("guest_cart_token", createdGuestToken, {

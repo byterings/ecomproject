@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { computeCartTotals, findActiveCart, getCartContext } from "@/lib/cart";
+import { computeCartTotals, computeCouponDiscount, findActiveCart, getCartContext } from "@/lib/cart";
 import { prisma } from "@/lib/prisma";
 import { jsonError, jsonOk } from "@/lib/response";
 
@@ -29,6 +29,14 @@ export async function PATCH(request: Request, context: { params: Promise<{ itemI
     return jsonError("Cart item not found.", 404);
   }
 
+  if (!item.variantId && item.product.trackInventory && !item.product.allowBackorder && item.product.stockQuantity < body.quantity) {
+    return jsonError("Insufficient stock for the requested product.", 409);
+  }
+
+  if (item.variant?.trackInventory && !item.variant.allowBackorder && item.variant.stockQuantity < body.quantity) {
+    return jsonError("Insufficient stock for the requested variant.", 409);
+  }
+
   await prisma.cartItem.update({
     where: { id: itemId },
     data: { quantity: body.quantity },
@@ -40,13 +48,37 @@ export async function PATCH(request: Request, context: { params: Promise<{ itemI
       items: {
         include: {
           product: true,
-          variant: true,
+          variant: {
+            include: {
+              optionValues: {
+                include: {
+                  option: true,
+                },
+              },
+            },
+          },
         },
       },
     },
   });
 
-  return jsonOk({ cart: updatedCart, totals: computeCartTotals(updatedCart) });
+  const coupon = updatedCart.couponCode
+    ? await prisma.coupon.findUnique({
+        where: { code: updatedCart.couponCode },
+      })
+    : null;
+  const totals = computeCartTotals(updatedCart);
+  const discount = computeCouponDiscount(totals.subtotal, coupon);
+
+  return jsonOk({
+    cart: updatedCart,
+    totals: {
+      ...totals,
+      discount,
+      total: totals.subtotal - discount,
+    },
+    coupon,
+  });
 }
 
 export async function DELETE(_: Request, context: { params: Promise<{ itemId: string }> }) {
@@ -73,11 +105,35 @@ export async function DELETE(_: Request, context: { params: Promise<{ itemId: st
       items: {
         include: {
           product: true,
-          variant: true,
+          variant: {
+            include: {
+              optionValues: {
+                include: {
+                  option: true,
+                },
+              },
+            },
+          },
         },
       },
     },
   });
 
-  return jsonOk({ cart: updatedCart, totals: computeCartTotals(updatedCart) });
+  const coupon = updatedCart.couponCode
+    ? await prisma.coupon.findUnique({
+        where: { code: updatedCart.couponCode },
+      })
+    : null;
+  const totals = computeCartTotals(updatedCart);
+  const discount = computeCouponDiscount(totals.subtotal, coupon);
+
+  return jsonOk({
+    cart: updatedCart,
+    totals: {
+      ...totals,
+      discount,
+      total: totals.subtotal - discount,
+    },
+    coupon,
+  });
 }

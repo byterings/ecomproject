@@ -34,6 +34,13 @@ export async function POST(request: Request) {
     shippingState?: string;
     shippingPostalCode?: string;
     shippingCountry?: string;
+    billingName?: string;
+    billingLine1?: string;
+    billingLine2?: string;
+    billingCity?: string;
+    billingState?: string;
+    billingPostalCode?: string;
+    billingCountry?: string;
   };
 
   const requiredFields = [
@@ -124,6 +131,17 @@ export async function POST(request: Request) {
     }
 
     for (const item of cart.items) {
+      if (!item.variantId && item.product.trackInventory) {
+        await tx.product.update({
+          where: { id: item.productId },
+          data: {
+            stockQuantity: {
+              decrement: item.quantity,
+            },
+          },
+        });
+      }
+
       if (item.variantId && item.variant?.trackInventory) {
         await tx.productVariant.update({
           where: { id: item.variantId },
@@ -140,6 +158,7 @@ export async function POST(request: Request) {
       where: { id: cart.id },
       data: {
         status: "CONVERTED",
+        guestToken: null,
       },
     });
 

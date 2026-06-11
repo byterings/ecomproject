@@ -1,7 +1,7 @@
 import { ArticleGrid } from "@/components/blog/article-grid";
 import { ProductGrid } from "@/components/commerce/product-grid";
 import { Container } from "@/components/layout/container";
-import { CategorySplitGrid } from "@/components/marketing/category-split-grid";
+import { CategorySplitGridServer } from "@/components/marketing/category-split-grid-server";
 import { HeroBanner } from "@/components/marketing/hero-banner";
 import { PromoBanner } from "@/components/marketing/promo-banner";
 import { RichTextBlurb } from "@/components/marketing/rich-text-blurb";
@@ -49,7 +49,7 @@ export default async function HomePage() {
 
         <RichTextBlurb className="py-14 md:py-20" quote />
 
-        <CategorySplitGrid />
+        <CategorySplitGridServer />
 
         <RichTextBlurb className="py-14 md:py-20" />
 

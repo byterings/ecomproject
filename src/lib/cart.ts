@@ -78,7 +78,23 @@ export async function getOrCreateCart(userId?: string | null, guestToken?: strin
     };
   }
 
-  const createdGuestToken = userId ? null : guestToken ?? randomUUID();
+  let createdGuestToken = userId ? null : guestToken ?? randomUUID();
+
+  if (createdGuestToken) {
+    const tokenInUse = await prisma.cart.findFirst({
+      where: {
+        guestToken: createdGuestToken,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (tokenInUse) {
+      createdGuestToken = randomUUID();
+    }
+  }
+
   const cart = await prisma.cart.create({
     data: {
       userId: userId ?? undefined,
@@ -114,9 +130,25 @@ export function computeCartTotals(cart: {
     const unitPrice = Number(item.variant?.price ?? item.product.basePrice);
     return sum + unitPrice * item.quantity;
   }, 0);
+  const itemCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
 
   return {
     subtotal,
+    itemCount,
     couponCode: cart.couponCode ?? null,
   };
+}
+
+export function computeCouponDiscount(
+  subtotal: number,
+  coupon: { discountType: "PERCENTAGE" | "FIXED"; discountValue: unknown; maximumDiscount: unknown } | null,
+) {
+  if (!coupon) {
+    return 0;
+  }
+
+  const rawValue = Number(coupon.discountValue);
+  const calculated = coupon.discountType === "PERCENTAGE" ? subtotal * (rawValue / 100) : rawValue;
+  const max = coupon.maximumDiscount ? Number(coupon.maximumDiscount) : calculated;
+  return Math.min(calculated, max);
 }
